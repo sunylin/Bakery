@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>叔叔的專屬烘焙食譜庫</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --primary: #9a5b25;
+      --primary-light: #f4e6d8;
+      --primary-dark: #6f3f16;
+      --accent: #d9822b;
+      --text: #2e241d;
+      --text-muted: #6e5d50;
+      --border: #e5d8c8;
+      --shadow: 0 4px 16px rgba(74, 48, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 60px 16px;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #7c4416 0%, #b56c2c 100%);
+      color: #fff;
+      padding: 32px 26px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    header .subtitle {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* 搜尋與分類列 */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px 0 42px;
+      font-size: 17px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fdfaf6;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: #f5efe8;
+      color: var(--primary-dark);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* 食譜卡片網格 */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(74, 48, 24, 0.14);
+      border-color: var(--primary);
+    }
+
+    .card-cover {
+      height: 150px;
+      background: linear-gradient(135deg, #f3e3d0 0%, #e7cdb0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(111, 63, 22, 0.88);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .meta-pill {
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .card-cta {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* 待新增卡片樣式 */
+    .recipe-card.coming-soon {
+      border: 2px dashed #d6c5b3;
+      background: #fdfaf6;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .recipe-card.coming-soon:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: #d6c5b3;
+    }
+
+    .recipe-card.coming-soon .card-cover {
+      background: #f4ede4;
+      font-size: 46px;
+      opacity: 0.75;
+    }
+
+    .recipe-card.coming-soon .card-cta {
+      background: #e6dacd;
+      color: #7c6b5d;
+    }
+
+    .guide-box {
+      margin-top: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .guide-box h3 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .guide-box code {
+      background: #f4e6d8;
+      color: #6f3f16;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="subtitle">GitHub Pages 專屬雲端烘焙本</div>
+      <h1>🥖 叔叔的烘焙食譜庫</h1>
+      <p>點選下方卡片進入食譜，內建自動份量計算機、步驟打勾檢核與圖片上傳紀錄功能。</p>
+    </header>
+
+    <!-- 搜尋與分類 -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="搜尋食譜名稱或關鍵字（例如：金牛角、中種、奶油）..." oninput="filterRecipes()" />
+      </div>
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">全部食譜</button>
+        <button type="button" class="cat-btn" data-cat="軟式麵包" onclick="setCategory('軟式麵包', this)">🥐 軟式麵包</button>
+        <button type="button" class="cat-btn" data-cat="吐司餐包" onclick="setCategory('吐司餐包', this)">🍞 吐司／餐包</button>
+        <button type="button" class="cat-btn" data-cat="經典甜點" onclick="setCategory('經典甜點', this)">🍰 經典甜點</button>
+      </div>
+    </div>
+
+    <!-- 食譜卡片列表 -->
+    <div class="recipe-grid" id="recipeGrid">
+      <!-- 第一道：金牛角（連結至同資料夾的 金牛角_互動食譜計算機_v2.html） -->
+      <a href="金牛角_互動食譜計算機_v2.html" class="recipe-card" data-cat="軟式麵包" data-keywords="金牛角 中種 法國麵粉 奶油 柔軟系麵包">
+        <div class="card-cover">
+          <span class="card-tag">軟式麵包</span>
+          <span>🥐</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">金牛角（台式麵包店配方）</div>
+          <div class="card-desc">中種冷藏發酵法，搭配北海道發酵奶油與進爐前奶油丁，烤出外酥油香、內裡柔軟的經典滋味。</div>
+          <div class="card-meta">
+            <span class="meta-pill">基準 7 顆（75g/顆）</span>
+            <span class="meta-pill">層爐 200/170°C · 12分</span>
+          </div>
+          <div class="card-cta">進入食譜與份量計算機 →</div>
+        </div>
+      </a>
+
+      <!-- 預留擴充卡片位置（未來新增食譜時可替換） -->
+      <div class="recipe-card coming-soon" data-cat="吐司餐包" data-keywords="吐司 餐包 待新增">
+        <div class="card-cover">
+          <span class="card-tag" style="background:#8c7b6b;">吐司／餐包</span>
+          <span>🍞</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">下一道麵包配方（預留區）</div>
+          <div class="card-desc">準備好下一頁電子書食譜後，就能加入這張卡片，點開同樣支援自動換算克數。</div>
+          <div class="card-meta">
+            <span class="meta-pill">待新增配方</span>
+          </div>
+          <div class="card-cta">尚未建立食譜</div>
+        </div>
+      </div>
+
+      <div class="recipe-card coming-soon" data-cat="經典甜點" data-keywords="蛋糕 甜點 巴斯克 待新增">
+        <div class="card-cover">
+          <span class="card-tag" style="background:#8c7b6b;">經典甜點</span>
+          <span>🍰</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">下一道甜點配方（預留區）</div>
+          <div class="card-desc">可放巴斯克乳酪蛋糕、戚風蛋糕或餅乾配方，支援模具尺寸與份量倍率換算。</div>
+          <div class="card-meta">
+            <span class="meta-pill">待新增配方</span>
+          </div>
+          <div class="card-cta">尚未建立食譜</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GitHub 上傳對照小抄 -->
+    <div class="guide-box">
+      <h3>📌 GitHub 檔案放置對照說明</h3>
+      <p>只要將這份 <code>index.html</code> 與剛才的 <code>金牛角_互動食譜計算機_v2.html</code> 一起上傳到同一個 GitHub 倉庫的根目錄中，點開首頁的「金牛角」卡片就能直接跳轉進去。未來每新增一道食譜，只要把新的 HTML 檔上傳並更新首頁連結即可。</p>
+    </div>
+  </div>
+
+  <script>
+    var currentCat = "all";
+
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      filterRecipes();
+    }
+
+    function filterRecipes() {
+      var keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.querySelectorAll(".recipe-card").forEach(function(card) {
+        var cardCat = card.getAttribute("data-cat");
+        var text = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+        var matchCat = (currentCat === "all") || (cardCat === currentCat);
+        var matchKey = !keyword || text.indexOf(keyword) !== -1;
+        card.style.display = (matchCat && matchKey) ? "flex" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
