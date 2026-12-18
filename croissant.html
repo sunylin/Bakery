@@ -445,13 +445,13 @@
   <div class="container">
     <div class="top-nav">
       <a href="index.html" class="back-link">← 返回食譜首頁目錄</a>
-      <span style="font-size:14px; color:#2f7d4d; font-weight:700;">● 獨立計算機已就緒</span>
+      <span style="font-size:14px; color:#2f7d4d; font-weight:700;">● 烘焙百分比計算機已就緒 (v3)</span>
     </div>
 
     <header>
       <div class="badge">柔軟系麵包 ｜ 獨立計算機食譜</div>
       <h1>🥐 金牛角（台式麵包店配方）</h1>
-      <p>依照原食譜比例（基準 7 顆 = 總麵粉 300g）等比例自動換算所有食材重量。</p>
+      <p>嚴格依照烘焙百分比（總粉重 = 100%，基準 7 顆 = 300g）等比例換算所有食材重量。</p>
       <div class="quick-specs">
         <div class="spec-item"><strong>單顆分割重量</strong>75 g（水滴狀）</div>
         <div class="spec-item"><strong>麵團起缸溫度</strong>26°C</div>
@@ -491,7 +491,7 @@
           <span class="calc-label">或輸入總麵粉：</span>
           <div class="btn-group">
             <input type="number" id="totalFlour" class="num-input" value="300" min="50" max="10000" step="10" oninput="calcByFlour()" onchange="calcByFlour()" />
-            <span style="font-weight:700;">g（原配方為 300g）</span>
+            <span style="font-weight:700;">g（100% 總粉重，原配方為 300g）</span>
           </div>
         </div>
 
@@ -827,17 +827,43 @@
   </div>
 
   <script>
+    // 嚴格以烘焙百分比（總粉重 = 100% = 300g，基準產出 7 顆）為計算基準
     var BASE_FLOUR = 300;
     var BASE_PIECES = 7;
-    var mult = 1;
+    var currentFlour = 300;
+
+    // 各項食材烘焙百分比（相對於 100% 總粉重）
+    var PCT = {
+      s1: 0.70,   // 中種法國麵粉 70%
+      s2: 0.18,   // 糖 18%
+      s3: 0.007,  // 中種酵母 0.7%
+      s4: 0.28,   // 常溫水 28%
+      s5: 0.12,   // 全蛋 12%
+      m1: 0.30,   // 本種法國麵粉 30%
+      m2: 0.01,   // 鹽 1%
+      m3: 0.007,  // 本種酵母 0.7%
+      m4: 0.035,  // 脫脂奶粉 3.5%
+      m5: 0.25    // 北海道發酵奶油 25%
+    };
 
     function fmt(n) {
       return (Math.round(n * 10) / 10) + " g";
     }
 
-    function refreshNumbers() {
-      var s1 = 210 * mult, s2 = 54 * mult, s3 = 2.1 * mult, s4 = 84 * mult, s5 = 36 * mult;
-      var m1 = 90 * mult, m2 = 3 * mult, m3 = 2.1 * mult, m4 = 10.5 * mult, m5 = 75 * mult;
+    function refreshByBakerPercentage() {
+      var mult = currentFlour / BASE_FLOUR;
+
+      var s1 = currentFlour * PCT.s1;
+      var s2 = currentFlour * PCT.s2;
+      var s3 = currentFlour * PCT.s3;
+      var s4 = currentFlour * PCT.s4;
+      var s5 = currentFlour * PCT.s5;
+
+      var m1 = currentFlour * PCT.m1;
+      var m2 = currentFlour * PCT.m2;
+      var m3 = currentFlour * PCT.m3;
+      var m4 = currentFlour * PCT.m4;
+      var m5 = currentFlour * PCT.m5;
 
       document.getElementById("w-s1").textContent = fmt(s1);
       document.getElementById("w-s2").textContent = fmt(s2);
@@ -882,25 +908,24 @@
     function calcByPieces() {
       var p = parseFloat(document.getElementById("pieceCount").value);
       if (!p || p <= 0) return;
-      // 嚴格依照原食譜 7 顆為基準按比例增減（7 顆 = 1.00 倍 = 總麵粉 300g）
-      mult = p / BASE_PIECES;
-      document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * mult * 10) / 10;
-      refreshNumbers();
+      currentFlour = BASE_FLOUR * (p / BASE_PIECES);
+      document.getElementById("totalFlour").value = Math.round(currentFlour * 10) / 10;
+      refreshByBakerPercentage();
     }
 
     function calcByFlour() {
       var f = parseFloat(document.getElementById("totalFlour").value);
       if (!f || f <= 0) return;
-      mult = f / BASE_FLOUR;
-      document.getElementById("pieceCount").value = Math.round(BASE_PIECES * mult * 10) / 10;
-      refreshNumbers();
+      currentFlour = f;
+      document.getElementById("pieceCount").value = Math.round((BASE_PIECES * (currentFlour / BASE_FLOUR)) * 10) / 10;
+      refreshByBakerPercentage();
     }
 
     function applyMult(m) {
-      mult = m;
-      document.getElementById("pieceCount").value = Math.round(BASE_PIECES * m * 10) / 10;
-      document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * m * 10) / 10;
-      refreshNumbers();
+      currentFlour = BASE_FLOUR * m;
+      document.getElementById("pieceCount").value = Math.round((BASE_PIECES * m) * 10) / 10;
+      document.getElementById("totalFlour").value = Math.round(currentFlour * 10) / 10;
+      refreshByBakerPercentage();
     }
 
     function resetAllChecks() {
