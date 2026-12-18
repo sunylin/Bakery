@@ -71,7 +71,6 @@
       margin: 0 auto;
     }
 
-    /* 搜尋與分類列 */
     .filter-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -131,11 +130,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .cat-btn:hover {
-      background: var(--primary-light);
     }
 
     .cat-btn.active {
@@ -143,7 +137,6 @@
       color: #fff;
     }
 
-    /* 食譜卡片網格 */
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -160,13 +153,6 @@
       color: inherit;
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .recipe-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(74, 48, 24, 0.14);
-      border-color: var(--primary);
     }
 
     .card-cover {
@@ -177,13 +163,6 @@
       justify-content: center;
       font-size: 62px;
       position: relative;
-      overflow: hidden;
-    }
-
-    .card-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .card-tag {
@@ -247,18 +226,11 @@
       font-size: 16px;
     }
 
-    /* 待新增卡片樣式 */
     .recipe-card.coming-soon {
       border: 2px dashed #d6c5b3;
       background: #fdfaf6;
       box-shadow: none;
       cursor: default;
-    }
-
-    .recipe-card.coming-soon:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: #d6c5b3;
     }
 
     .recipe-card.coming-soon .card-cover {
@@ -301,29 +273,27 @@
 <body>
   <div class="container">
     <header>
-      <div class="subtitle">GitHub Pages 專屬雲端烘焙本</div>
+      <div class="subtitle">獨立分頁架構 ｜ 雲端烘焙食譜庫</div>
       <h1>🥖 叔叔的烘焙食譜庫</h1>
-      <p>點選下方卡片進入食譜，內建自動份量計算機、步驟打勾檢核與圖片上傳紀錄功能。</p>
+      <p>每道食譜皆為獨立網頁，點選下方卡片進入專屬份量計算機與步驟紀錄。</p>
     </header>
 
-    <!-- 搜尋與分類 -->
     <div class="filter-bar">
       <div class="search-box">
         <span class="search-icon">🔍</span>
         <input type="text" id="searchInput" class="search-input" placeholder="搜尋食譜名稱或關鍵字（例如：金牛角、中種、奶油）..." oninput="filterRecipes()" />
       </div>
       <div class="cat-tabs" id="catTabs">
-        <button type="button" class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">全部食譜</button>
-        <button type="button" class="cat-btn" data-cat="軟式麵包" onclick="setCategory('軟式麵包', this)">🥐 軟式麵包</button>
-        <button type="button" class="cat-btn" data-cat="吐司餐包" onclick="setCategory('吐司餐包', this)">🍞 吐司／餐包</button>
-        <button type="button" class="cat-btn" data-cat="經典甜點" onclick="setCategory('經典甜點', this)">🍰 經典甜點</button>
+        <button type="button" class="cat-btn active" onclick="setCategory('all', this)">全部食譜</button>
+        <button type="button" class="cat-btn" onclick="setCategory('軟式麵包', this)">🥐 軟式麵包</button>
+        <button type="button" class="cat-btn" onclick="setCategory('吐司餐包', this)">🍞 吐司／餐包</button>
+        <button type="button" class="cat-btn" onclick="setCategory('經典甜點', this)">🍰 經典甜點</button>
       </div>
     </div>
 
-    <!-- 食譜卡片列表 -->
     <div class="recipe-grid" id="recipeGrid">
-      <!-- 第一道：金牛角（連結至同資料夾的 金牛角_互動食譜計算機_v2.html） -->
-      <a href="金牛角_互動食譜計算機_v2.html" class="recipe-card" data-cat="軟式麵包" data-keywords="金牛角 中種 法國麵粉 奶油 柔軟系麵包">
+      <!-- 連結至純英文檔名 croissant.html，避免 iOS Safari 中文網址快取與編碼問題 -->
+      <a href="croissant.html" class="recipe-card" data-cat="軟式麵包" data-keywords="金牛角 中種 法國麵粉 奶油 柔軟系麵包">
         <div class="card-cover">
           <span class="card-tag">軟式麵包</span>
           <span>🥐</span>
@@ -335,11 +305,10 @@
             <span class="meta-pill">基準 7 顆（75g/顆）</span>
             <span class="meta-pill">層爐 200/170°C · 12分</span>
           </div>
-          <div class="card-cta">進入食譜與份量計算機 →</div>
+          <div class="card-cta">進入獨立食譜與計算機 →</div>
         </div>
       </a>
 
-      <!-- 預留擴充卡片位置（未來新增食譜時可替換） -->
       <div class="recipe-card coming-soon" data-cat="吐司餐包" data-keywords="吐司 餐包 待新增">
         <div class="card-cover">
           <span class="card-tag" style="background:#8c7b6b;">吐司／餐包</span>
@@ -347,9 +316,9 @@
         </div>
         <div class="card-body">
           <div class="card-title">下一道麵包配方（預留區）</div>
-          <div class="card-desc">準備好下一頁電子書食譜後，就能加入這張卡片，點開同樣支援自動換算克數。</div>
+          <div class="card-desc">建立好新的獨立食譜 HTML（如 toast.html）後，即可在此新增卡片連結。</div>
           <div class="card-meta">
-            <span class="meta-pill">待新增配方</span>
+            <span class="meta-pill">獨立檔案擴充位</span>
           </div>
           <div class="card-cta">尚未建立食譜</div>
         </div>
@@ -362,19 +331,18 @@
         </div>
         <div class="card-body">
           <div class="card-title">下一道甜點配方（預留區）</div>
-          <div class="card-desc">可放巴斯克乳酪蛋糕、戚風蛋糕或餅乾配方，支援模具尺寸與份量倍率換算。</div>
+          <div class="card-desc">建立好新的獨立甜點 HTML（如 basque.html）後，即可在此新增卡片連結。</div>
           <div class="card-meta">
-            <span class="meta-pill">待新增配方</span>
+            <span class="meta-pill">獨立檔案擴充位</span>
           </div>
           <div class="card-cta">尚未建立食譜</div>
         </div>
       </div>
     </div>
 
-    <!-- GitHub 上傳對照小抄 -->
     <div class="guide-box">
-      <h3>📌 GitHub 檔案放置對照說明</h3>
-      <p>只要將這份 <code>index.html</code> 與剛才的 <code>金牛角_互動食譜計算機_v2.html</code> 一起上傳到同一個 GitHub 倉庫的根目錄中，點開首頁的「金牛角」卡片就能直接跳轉進去。未來每新增一道食譜，只要把新的 HTML 檔上傳並更新首頁連結即可。</p>
+      <h3>📌 獨立檔案架構上傳說明（純英文檔名版）</h3>
+      <p>為確保 iPad Safari 100% 正常執行互動按鈕並避開中文網址快取問題，本架構統一使用英文檔名：請將 <code>index.html</code>（首頁）與 <code>croissant.html</code>（金牛角獨立頁面）一起上傳至 GitHub 根目錄即可。</p>
     </div>
   </div>
 
@@ -383,22 +351,25 @@
 
     function setCategory(cat, btn) {
       currentCat = cat;
-      document.querySelectorAll(".cat-btn").forEach(function(b) {
-        b.classList.remove("active");
-      });
+      var btns = document.querySelectorAll(".cat-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+      }
       btn.classList.add("active");
       filterRecipes();
     }
 
     function filterRecipes() {
       var keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-      document.querySelectorAll(".recipe-card").forEach(function(card) {
+      var cards = document.querySelectorAll(".recipe-card");
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
         var cardCat = card.getAttribute("data-cat");
         var text = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
         var matchCat = (currentCat === "all") || (cardCat === currentCat);
         var matchKey = !keyword || text.indexOf(keyword) !== -1;
         card.style.display = (matchCat && matchKey) ? "flex" : "none";
-      });
+      }
     }
   </script>
 </body>
