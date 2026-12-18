@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金牛角｜叔叔專屬互動烘焙食譜與份量計算機</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --primary: #9a5b25;
+      --primary-light: #f4e6d8;
+      --primary-dark: #6f3f16;
+      --accent: #d9822b;
+      --text: #2e241d;
+      --text-muted: #6e5d50;
+      --border: #e5d8c8;
+      --success: #2f7d4d;
+      --success-bg: #eaf6ee;
+      --shadow: 0 4px 14px rgba(74, 48, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto 60px auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #8b4f1d 0%, #b56c2c 100%);
+      color: #fff;
+      padding: 26px 24px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.94;
+    }
+
+    .quick-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 15px;
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 13px;
+      opacity: 0.85;
+      font-weight: normal;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+    }
+
+    .calc-controls {
+      background: var(--primary-light);
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calc-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 120px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .btn-step {
+      background: var(--primary);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      font-size: 26px;
+    }
+
+    .num-input {
+      width: 105px;
+      height: 50px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .preset-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      padding: 10px 14px;
+      font-size: 16px;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(154, 91, 37, 0.35);
+    }
+
+    .group-header {
+      background: #f7efe6;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 16px 0 8px 0;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ing-list {
+      list-style: none;
+    }
+
+    .ing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0e6da;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .ing-item.checked {
+      background: var(--success-bg);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .ing-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkbox-box {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--primary);
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .ing-item.checked .checkbox-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .ing-weight {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .ing-item.checked .ing-weight {
+      color: var(--success);
+    }
+
+    .ing-pct {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .stage-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 8px 16px;
+      border-radius: 10px;
+      margin: 22px 0 12px 0;
+      display: inline-block;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fffdf9;
+    }
+
+    .step-card.done {
+      background: var(--success-bg);
+      border-color: #b7dfc5;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .step-num {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .step-card.done .step-num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .step-text {
+      flex: 1;
+      font-size: 18px;
+    }
+
+    .point-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #fff4e5;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 16px;
+      color: #7c4412;
+    }
+
+    .photo-slot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .photo-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #f5efe8;
+      color: var(--primary-dark);
+      border: 1px dashed var(--primary);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .photo-input {
+      display: none;
+    }
+
+    .photo-preview-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .photo-preview-wrap img {
+      max-width: 100%;
+      max-height: 340px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .btn-remove-photo {
+      margin-top: 8px;
+      background: #fbe9e7;
+      color: #c62828;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .gallery-slot {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: #fdfaf6;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-slot img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      padding: 8px 14px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="back-link">← 返回食譜首頁目錄</a>
+      <span style="font-size:14px; color:#2f7d4d; font-weight:700;">● 獨立計算機已就緒</span>
+    </div>
+
+    <header>
+      <div class="badge">柔軟系麵包 ｜ 獨立計算機食譜</div>
+      <h1>🥐 金牛角（台式麵包店配方）</h1>
+      <p>依照原食譜比例（基準 7 顆 = 總麵粉 300g）等比例自動換算所有食材重量。</p>
+      <div class="quick-specs">
+        <div class="spec-item"><strong>單顆分割重量</strong>75 g（水滴狀）</div>
+        <div class="spec-item"><strong>麵團起缸溫度</strong>26°C</div>
+        <div class="spec-item"><strong>發酵環境溫度</strong>28°C</div>
+        <div class="spec-item"><strong>層爐／旋風爐烘烤</strong>上200°C 下170°C / 旋風170°C（12分）</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">
+        <span>⚖️ 份量計算機與材料清單</span>
+        <button type="button" class="btn-outline" onclick="resetAllChecks()">清除所有打勾</button>
+      </div>
+
+      <div class="calc-controls">
+        <div class="calc-row">
+          <span class="calc-label">製作顆數：</span>
+          <div class="btn-group">
+            <button type="button" class="btn-step" onclick="stepPieces(-1)">−</button>
+            <input type="number" id="pieceCount" class="num-input" value="7" min="1" max="200" oninput="calcByPieces()" onchange="calcByPieces()" />
+            <button type="button" class="btn-step" onclick="stepPieces(1)">＋</button>
+            <span style="font-weight:700;">顆（原食譜基準 7 顆）</span>
+          </div>
+        </div>
+
+        <div class="calc-row">
+          <span class="calc-label">快速倍率：</span>
+          <div class="btn-group">
+            <button type="button" class="preset-btn active" id="mult-1" onclick="applyMult(1)">原配方 (7顆)</button>
+            <button type="button" class="preset-btn" id="mult-1.5" onclick="applyMult(1.5)">1.5 倍 (10.5顆)</button>
+            <button type="button" class="preset-btn" id="mult-2" onclick="applyMult(2)">2 倍 (14顆)</button>
+            <button type="button" class="preset-btn" id="mult-3" onclick="applyMult(3)">3 倍 (21顆)</button>
+          </div>
+        </div>
+
+        <div class="calc-row">
+          <span class="calc-label">或輸入總麵粉：</span>
+          <div class="btn-group">
+            <input type="number" id="totalFlour" class="num-input" value="300" min="50" max="10000" step="10" oninput="calcByFlour()" onchange="calcByFlour()" />
+            <span style="font-weight:700;">g（原配方為 300g）</span>
+          </div>
+        </div>
+
+        <div class="summary-bar">
+          <span>總麵團重量：<strong id="summaryDough">566.7 g</strong></span>
+          <span>總烘焙百分比：<strong>188.9%</strong></span>
+          <span>目前換算倍率：<strong id="summaryMult">1.00 x</strong></span>
+        </div>
+      </div>
+
+      <div class="group-header">
+        <span>【A】中種材料（提前冷藏發酵）</span>
+        <span id="subtotalSponge">小計：386.1 g</span>
+      </div>
+      <ul class="ing-list">
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>法國麵粉 (A100)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-s1">210 g</span><span class="ing-pct">(70%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>糖 (上白糖)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-s2">54 g</span><span class="ing-pct">(18%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>高糖乾酵母 (Lesaffre)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-s3">2.1 g</span><span class="ing-pct">(0.7%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>常溫水</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-s4">84 g</span><span class="ing-pct">(28%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>全蛋</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-s5">36 g</span><span class="ing-pct">(12%)</span></div>
+        </li>
+      </ul>
+
+      <div class="group-header">
+        <span>【B】本種材料（主麵團攪拌）</span>
+        <span id="subtotalMain">小計：180.6 g</span>
+      </div>
+      <ul class="ing-list">
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>法國麵粉 (A100)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-m1">90 g</span><span class="ing-pct">(30%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>鹽</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-m2">3 g</span><span class="ing-pct">(1%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>高糖乾酵母 (Lesaffre)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-m3">2.1 g</span><span class="ing-pct">(0.7%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>脫脂奶粉 (雪印)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-m4">10.5 g</span><span class="ing-pct">(3.5%)</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>北海道發酵奶油 (雪印)</span></div>
+          <div class="ing-right"><span class="ing-weight" id="w-m5">75 g</span><span class="ing-pct">(25%)</span></div>
+        </li>
+      </ul>
+
+      <div class="group-header">
+        <span>【C】表面裝飾與烘烤材料</span>
+        <span>依需求準備</span>
+      </div>
+      <ul class="ing-list">
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>蛋黃液（刷表面用）</span></div>
+          <div class="ing-right"><span class="ing-weight">適量</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>白芝麻（沾表面用）</span></div>
+          <div class="ing-right"><span class="ing-weight">適量</span></div>
+        </li>
+        <li class="ing-item" onclick="this.classList.toggle('checked')">
+          <div class="ing-left"><span class="checkbox-box">✓</span><span>無鹽奶油丁（進爐前放上）</span></div>
+          <div class="ing-right"><span class="ing-weight">適量</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>📋 完整製作流程（共 19 步驟）</span>
+        <span style="font-size:15px; color:var(--text-muted); font-weight:normal;">點擊步驟可打勾標記完成</span>
+      </div>
+
+      <div class="stage-title">一、中種攪拌與冷藏發酵</div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">1</div>
+          <div class="step-text">高糖乾酵母和水攪拌均勻。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 1 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">2</div>
+          <div class="step-text">法國麵粉、糖、酵母水、全蛋以<strong>低速 4 分鐘、中速 1 分鐘</strong>攪打成團。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 2 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>28°C 發酵 30 分鐘</strong>後，放入冰箱<strong>冷藏 12～24 小時</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 3 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <div>確認中種狀態：將發酵好的麵團撥開後有拉絲，聞一下風味。</div>
+            <div class="point-box">Point：如果呈現「芳醇」的味道就是發酵良好；如果有發酵的酸臭味，那就是過頭了。</div>
+          </div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 4 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="stage-title">二、本種攪拌與基本發酵</div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">5</div>
+          <div class="step-text">
+            <div>法國麵粉、奶粉、鹽、無鹽奶油、高糖乾酵母、中種加入缸中，以<strong>低速 3～5 分鐘、中速 3 分鐘</strong>攪打至完全階段（薄膜狀態無鋸齒），麵團起缸溫 <strong>26°C</strong>。</div>
+            <div class="point-box">Point：因為配方中沒有水分，所以奶油直接加入攪打不需要分次。</div>
+          </div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 5 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">6</div>
+          <div class="step-text">麵團以 <strong>28°C 基本發酵 30 分鐘</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 6 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="stage-title">三、壓延折疊與分割整形</div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">7</div>
+          <div class="step-text">麵團整形成橢圓，擀開成長方形，麵團上下往中線折，此為第一次折疊。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 7 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">8</div>
+          <div class="step-text">麵團轉 90° 擀長，重複步驟 7 的折疊動作，<strong>共折疊 3～4 次</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 8 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">9</div>
+          <div class="step-text">麵團用手拍成圓扁狀。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 9 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">10</div>
+          <div class="step-text">用刮板將麵團切成<strong>水滴狀（約 75 公克／個）</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 10 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">11</div>
+          <div class="step-text">稍微拍平，捲成錐狀。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 11 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">12</div>
+          <div class="step-text">將麵團一端搓長成錐狀，<strong>中間發酵 15 分鐘</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 12 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">13</div>
+          <div class="step-text">麵團擀到大約 <strong>50 公分長</strong>，上端稍微壓扁。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 13 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">14</div>
+          <div class="step-text">由上往下捲的時候，<strong>一邊捲一邊往外搓</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 14 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">15</div>
+          <div class="step-text">搓到中間段，便開始往下捲。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 15 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">16</div>
+          <div class="step-text">細長兩端圍在一起，完成金牛角造型。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 16 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="stage-title">四、最後發酵與入爐烘烤</div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">17</div>
+          <div class="step-text">麵團放在烤盤上，以 <strong>28°C 環境最後發酵 60 分鐘</strong>。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 17 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">18</div>
+          <div class="step-text">麵團表面刷蛋黃、沾白芝麻。</div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 18 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header" onclick="this.parentElement.classList.toggle('done')">
+          <div class="step-num">19</div>
+          <div class="step-text">
+            <div>放上無鹽奶油丁，以<strong>層爐 上火 200°C / 下火 170°C 烘烤 12 分鐘</strong>（若用<strong>旋風爐則以 170°C 烘烤 12 分鐘</strong>）。</div>
+            <div class="point-box">Point：放上奶油丁會讓麵包有油煎感。</div>
+          </div>
+        </div>
+        <div class="photo-slot">
+          <label class="photo-upload-label">📷 上傳步驟 19 圖片<input type="file" accept="image/*" class="photo-input" onchange="previewPhoto(this)" /></label>
+          <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo" onclick="clearPhoto(this)">移除圖片</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>🖼️ 食譜圖庫（可上傳原書步驟圖或成品照）</span>
+        <label class="btn-action" style="cursor:pointer;">
+          ＋ 新增圖片
+          <input type="file" accept="image/*" multiple id="galleryInput" style="display:none;" onchange="addGalleryPhotos(this)" />
+        </label>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-slot" id="emptyGalleryHint">
+          <div style="font-size:28px; margin-bottom:6px;">📷</div>
+          <div style="font-size:15px; color:var(--text-muted);">點擊右上角「＋ 新增圖片」<br>放入原書圖解或烘焙紀錄</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    var BASE_FLOUR = 300;
+    var BASE_PIECES = 7;
+    var mult = 1;
+
+    function fmt(n) {
+      return (Math.round(n * 10) / 10) + " g";
+    }
+
+    function refreshNumbers() {
+      var s1 = 210 * mult, s2 = 54 * mult, s3 = 2.1 * mult, s4 = 84 * mult, s5 = 36 * mult;
+      var m1 = 90 * mult, m2 = 3 * mult, m3 = 2.1 * mult, m4 = 10.5 * mult, m5 = 75 * mult;
+
+      document.getElementById("w-s1").textContent = fmt(s1);
+      document.getElementById("w-s2").textContent = fmt(s2);
+      document.getElementById("w-s3").textContent = fmt(s3);
+      document.getElementById("w-s4").textContent = fmt(s4);
+      document.getElementById("w-s5").textContent = fmt(s5);
+
+      document.getElementById("w-m1").textContent = fmt(m1);
+      document.getElementById("w-m2").textContent = fmt(m2);
+      document.getElementById("w-m3").textContent = fmt(m3);
+      document.getElementById("w-m4").textContent = fmt(m4);
+      document.getElementById("w-m5").textContent = fmt(m5);
+
+      var sumS = s1 + s2 + s3 + s4 + s5;
+      var sumM = m1 + m2 + m3 + m4 + m5;
+
+      document.getElementById("subtotalSponge").textContent = "小計：" + fmt(sumS);
+      document.getElementById("subtotalMain").textContent = "小計：" + fmt(sumM);
+      document.getElementById("summaryDough").textContent = fmt(sumS + sumM);
+      document.getElementById("summaryMult").textContent = (Math.round(mult * 100) / 100) + " x";
+
+      var ids = ["mult-1", "mult-1.5", "mult-2", "mult-3"];
+      var vals = [1, 1.5, 2, 3];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (Math.abs(mult - vals[i]) < 0.01) {
+          b.classList.add("active");
+        } else {
+          b.classList.remove("active");
+        }
+      }
+    }
+
+    function stepPieces(delta) {
+      var el = document.getElementById("pieceCount");
+      var v = parseInt(el.value || "7", 10) + delta;
+      if (v < 1) v = 1;
+      el.value = v;
+      calcByPieces();
+    }
+
+    function calcByPieces() {
+      var p = parseFloat(document.getElementById("pieceCount").value);
+      if (!p || p <= 0) return;
+      // 嚴格依照原食譜 7 顆為基準按比例增減（7 顆 = 1.00 倍 = 總麵粉 300g）
+      mult = p / BASE_PIECES;
+      document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * mult * 10) / 10;
+      refreshNumbers();
+    }
+
+    function calcByFlour() {
+      var f = parseFloat(document.getElementById("totalFlour").value);
+      if (!f || f <= 0) return;
+      mult = f / BASE_FLOUR;
+      document.getElementById("pieceCount").value = Math.round(BASE_PIECES * mult * 10) / 10;
+      refreshNumbers();
+    }
+
+    function applyMult(m) {
+      mult = m;
+      document.getElementById("pieceCount").value = Math.round(BASE_PIECES * m * 10) / 10;
+      document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * m * 10) / 10;
+      refreshNumbers();
+    }
+
+    function resetAllChecks() {
+      var a = document.querySelectorAll(".ing-item");
+      for (var i = 0; i < a.length; i++) a[i].classList.remove("checked");
+      var b = document.querySelectorAll(".step-card");
+      for (var j = 0; j < b.length; j++) b[j].classList.remove("done");
+    }
+
+    function previewPhoto(inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var slot = inputEl.parentElement.parentElement;
+      var wrap = slot.querySelector(".photo-preview-wrap");
+      var img = wrap.querySelector("img");
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        img.src = e.target.result;
+        wrap.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto(btnEl) {
+      var wrap = btnEl.parentElement;
+      var slot = wrap.parentElement;
+      wrap.querySelector("img").src = "";
+      wrap.style.display = "none";
+      slot.querySelector(".photo-input").value = "";
+    }
+
+    function addGalleryPhotos(inputEl) {
+      var files = inputEl.files;
+      if (!files || !files.length) return;
+      var grid = document.getElementById("galleryGrid");
+      var hint = document.getElementById("emptyGalleryHint");
+      if (hint) hint.remove();
+
+      for (var i = 0; i < files.length; i++) {
+        (function(file) {
+          var reader = new FileReader();
+          reader.onload = function(ev) {
+            var slot = document.createElement("div");
+            slot.className = "gallery-slot";
+            slot.style.borderStyle = "solid";
+            slot.innerHTML = '<img src="' + ev.target.result + '" alt="參考圖片" /><div style="font-size:13px; color:var(--text-muted); margin-bottom:6px; word-break:break-all;">' + file.name + '</div><button type="button" class="btn-remove-photo" onclick="this.parentElement.remove()">刪除</button>';
+            grid.appendChild(slot);
+          };
+          reader.readAsDataURL(file);
+        })(files[i]);
+      }
+    }
+  </script>
+</body>
+</html>
