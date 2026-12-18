@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>金牛角｜叔叔專屬互動烘焙食譜與份量計算機</title>
   <style>
     :root {
@@ -24,6 +24,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: rgba(154, 91, 37, 0.15);
     }
 
     body {
@@ -32,12 +33,31 @@
       color: var(--text);
       line-height: 1.65;
       padding: 16px;
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .container {
       max-width: 820px;
       margin: 0 auto 48px auto;
+    }
+
+    .top-nav {
+      margin-bottom: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
 
     header {
@@ -66,7 +86,7 @@
     }
 
     header p {
-      font-size: 15px;
+      font-size: 16px;
       opacity: 0.94;
     }
 
@@ -97,7 +117,7 @@
     }
 
     .card-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--primary-dark);
       margin-bottom: 14px;
@@ -112,8 +132,8 @@
 
     .calc-controls {
       background: var(--primary-light);
-      padding: 16px;
-      border-radius: 12px;
+      padding: 18px;
+      border-radius: 14px;
       margin-bottom: 18px;
     }
 
@@ -122,7 +142,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .calc-row:last-child {
@@ -132,44 +152,50 @@
     .calc-label {
       font-weight: 700;
       color: var(--primary-dark);
-      min-width: 110px;
+      min-width: 120px;
+      font-size: 18px;
     }
 
     .btn-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: inherit;
-      font-weight: 600;
-      transition: all 0.15s ease;
+      font-weight: 700;
+      touch-action: manipulation;
     }
 
     .btn-step {
       background: var(--primary);
       color: #fff;
-      width: 38px;
-      height: 38px;
-      font-size: 20px;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
+    .btn-step:active {
+      background: var(--primary-dark);
+      transform: scale(0.96);
+    }
+
     .num-input {
-      width: 90px;
-      height: 38px;
+      width: 100px;
+      height: 48px;
       text-align: center;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 700;
       border: 2px solid var(--primary);
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--text);
       background: #fff;
     }
@@ -177,9 +203,9 @@
     .preset-btn {
       background: #fff;
       color: var(--primary-dark);
-      border: 1px solid var(--primary);
-      padding: 6px 12px;
-      font-size: 14px;
+      border: 1.5px solid var(--primary);
+      padding: 10px 14px;
+      font-size: 16px;
     }
 
     .preset-btn.active {
@@ -191,10 +217,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--primary-dark);
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed rgba(154, 91, 37, 0.35);
     }
 
@@ -202,10 +228,10 @@
       background: #f7efe6;
       color: var(--primary-dark);
       font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin: 14px 0 8px 0;
-      font-size: 17px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 16px 0 8px 0;
+      font-size: 18px;
       display: flex;
       justify-content: space-between;
     }
@@ -218,10 +244,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid #f0e6da;
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 10px;
+      touch-action: manipulation;
     }
 
     .ing-item.checked {
@@ -237,16 +264,16 @@
     }
 
     .checkbox-box {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border: 2px solid var(--primary);
-      border-radius: 6px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       background: #fff;
-      font-size: 14px;
+      font-size: 16px;
       color: #fff;
     }
 
@@ -261,7 +288,7 @@
     }
 
     .ing-weight {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--primary-dark);
     }
@@ -271,18 +298,18 @@
     }
 
     .ing-pct {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
       margin-left: 6px;
     }
 
     .stage-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: #fff;
       background: var(--primary);
-      padding: 6px 14px;
-      border-radius: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
       margin: 22px 0 12px 0;
       display: inline-block;
     }
@@ -290,8 +317,8 @@
     .step-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
       background: #fffdf9;
     }
 
@@ -305,19 +332,20 @@
       align-items: flex-start;
       gap: 12px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .step-num {
       background: var(--primary-light);
       color: var(--primary-dark);
       font-weight: 800;
-      min-width: 30px;
-      height: 30px;
+      min-width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       margin-top: 2px;
       flex-shrink: 0;
     }
@@ -329,7 +357,7 @@
 
     .step-text {
       flex: 1;
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .step-card.done .step-text {
@@ -338,11 +366,11 @@
 
     .point-box {
       margin-top: 8px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       background: #fff4e5;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 16px;
       color: #7c4412;
     }
 
@@ -356,12 +384,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 8px 14px;
       background: #f5efe8;
       color: var(--primary-dark);
       border: 1px dashed var(--primary);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -377,18 +405,18 @@
 
     .photo-preview-wrap img {
       max-width: 100%;
-      max-height: 320px;
+      max-height: 340px;
       border-radius: 10px;
       border: 1px solid var(--border);
       display: block;
     }
 
     .btn-remove-photo {
-      margin-top: 6px;
+      margin-top: 8px;
       background: #fbe9e7;
       color: #c62828;
-      padding: 4px 10px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 14px;
     }
 
     .gallery-grid {
@@ -422,16 +450,17 @@
     .btn-action {
       background: var(--primary);
       color: #fff;
-      padding: 8px 14px;
-      font-size: 14px;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 10px;
     }
 
     .btn-outline {
       background: #fff;
       color: var(--primary-dark);
-      border: 1px solid var(--primary);
-      padding: 6px 12px;
-      font-size: 14px;
+      border: 1.5px solid var(--primary);
+      padding: 8px 14px;
+      font-size: 15px;
     }
 
     .footer-tools {
@@ -442,26 +471,16 @@
       align-items: center;
       margin-top: 20px;
     }
-
-    .notice-banner {
-      background: #fff8e6;
-      border: 1px solid #f0d590;
-      color: #704b08;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="notice-banner" id="browserTip">
-      💡 <strong>使用小提醒：</strong>若您是從 LINE 內建瀏覽器直接點開，部分功能可能受限；建議點選右上角「用 Safari / Chrome 開啟」，即可完整使用計算機與圖片上傳功能。
+    <div class="top-nav">
+      <a href="index.html" class="back-link">← 返回食譜首頁目錄</a>
     </div>
 
     <header>
-      <div class="badge">柔軟系麵包 ｜ 互動離線食譜</div>
+      <div class="badge">柔軟系麵包 ｜ 互動計算機食譜</div>
       <h1>🥐 金牛角（台式麵包店配方）</h1>
       <p>調整製作顆數會自動換算所有材料克數；點擊材料或步驟可打勾紀錄進度。</p>
       <div class="quick-specs">
@@ -476,35 +495,35 @@
     <section class="card">
       <div class="card-title">
         <span>⚖️ 份量計算機與材料清單</span>
-        <button type="button" class="btn-outline" onclick="resetChecks()">清除所有打勾</button>
+        <button type="button" class="btn-outline" id="btnReset">清除所有打勾</button>
       </div>
 
       <div class="calc-controls">
         <div class="calc-row">
           <span class="calc-label">製作顆數：</span>
           <div class="btn-group">
-            <button type="button" class="btn-step" onclick="changeCount(-1)">−</button>
-            <input type="number" id="pieceCount" class="num-input" value="7" min="1" max="200" oninput="recalculate('count')" />
-            <button type="button" class="btn-step" onclick="changeCount(1)">＋</button>
-            <span style="font-weight:600;">顆（每顆 75g）</span>
+            <button type="button" class="btn-step" id="btnMinus">−</button>
+            <input type="number" id="pieceCount" class="num-input" value="7" min="1" max="200" inputmode="numeric" />
+            <button type="button" class="btn-step" id="btnPlus">＋</button>
+            <span style="font-weight:700;">顆（每顆 75g）</span>
           </div>
         </div>
 
         <div class="calc-row">
           <span class="calc-label">快速倍率：</span>
           <div class="btn-group">
-            <button type="button" class="preset-btn active" data-mult="1" onclick="setMultiplier(1)">原配方 (7顆)</button>
-            <button type="button" class="preset-btn" data-mult="1.5" onclick="setMultiplier(1.5)">1.5 倍 (11顆)</button>
-            <button type="button" class="preset-btn" data-mult="2" onclick="setMultiplier(2)">2 倍 (14顆)</button>
-            <button type="button" class="preset-btn" data-mult="3" onclick="setMultiplier(3)">3 倍 (21顆)</button>
+            <button type="button" class="preset-btn active" data-mult="1">原配方 (7顆)</button>
+            <button type="button" class="preset-btn" data-mult="1.5">1.5 倍 (11顆)</button>
+            <button type="button" class="preset-btn" data-mult="2">2 倍 (14顆)</button>
+            <button type="button" class="preset-btn" data-mult="3">3 倍 (21顆)</button>
           </div>
         </div>
 
         <div class="calc-row">
           <span class="calc-label">或輸入總麵粉：</span>
           <div class="btn-group">
-            <input type="number" id="totalFlour" class="num-input" value="300" min="50" max="10000" step="10" oninput="recalculate('flour')" />
-            <span style="font-weight:600;">g（原配方為 300g）</span>
+            <input type="number" id="totalFlour" class="num-input" value="300" min="50" max="10000" step="10" inputmode="numeric" />
+            <span style="font-weight:700;">g（原配方為 300g）</span>
           </div>
         </div>
 
@@ -515,29 +534,29 @@
         </div>
       </div>
 
-      <!-- 中種材料（預設已直接寫入 HTML，無需依賴 JS 也能立刻顯示） -->
+      <!-- 中種材料 -->
       <div class="group-header">
         <span>【A】中種材料（提前冷藏發酵）</span>
         <span id="subtotalSponge">小計：386.1 g</span>
       </div>
       <ul class="ing-list" id="list-sponge">
-        <li class="ing-item" data-id="s1" data-base="210" data-pct="70" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="210">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>法國麵粉 (A100)</span></div>
           <div class="ing-right"><span class="ing-weight">210 g</span><span class="ing-pct">(70%)</span></div>
         </li>
-        <li class="ing-item" data-id="s2" data-base="54" data-pct="18" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="54">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>糖 (上白糖)</span></div>
           <div class="ing-right"><span class="ing-weight">54 g</span><span class="ing-pct">(18%)</span></div>
         </li>
-        <li class="ing-item" data-id="s3" data-base="2.1" data-pct="0.7" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="2.1">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>高糖乾酵母 (Lesaffre)</span></div>
           <div class="ing-right"><span class="ing-weight">2.1 g</span><span class="ing-pct">(0.7%)</span></div>
         </li>
-        <li class="ing-item" data-id="s4" data-base="84" data-pct="28" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="84">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>常溫水</span></div>
           <div class="ing-right"><span class="ing-weight">84 g</span><span class="ing-pct">(28%)</span></div>
         </li>
-        <li class="ing-item" data-id="s5" data-base="36" data-pct="12" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="36">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>全蛋</span></div>
           <div class="ing-right"><span class="ing-weight">36 g</span><span class="ing-pct">(12%)</span></div>
         </li>
@@ -549,23 +568,23 @@
         <span id="subtotalMain">小計：180.6 g</span>
       </div>
       <ul class="ing-list" id="list-main">
-        <li class="ing-item" data-id="m1" data-base="90" data-pct="30" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="90">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>法國麵粉 (A100)</span></div>
           <div class="ing-right"><span class="ing-weight">90 g</span><span class="ing-pct">(30%)</span></div>
         </li>
-        <li class="ing-item" data-id="m2" data-base="3" data-pct="1" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="3">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>鹽</span></div>
           <div class="ing-right"><span class="ing-weight">3 g</span><span class="ing-pct">(1%)</span></div>
         </li>
-        <li class="ing-item" data-id="m3" data-base="2.1" data-pct="0.7" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="2.1">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>高糖乾酵母 (Lesaffre)</span></div>
           <div class="ing-right"><span class="ing-weight">2.1 g</span><span class="ing-pct">(0.7%)</span></div>
         </li>
-        <li class="ing-item" data-id="m4" data-base="10.5" data-pct="3.5" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="10.5">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>脫脂奶粉 (雪印)</span></div>
           <div class="ing-right"><span class="ing-weight">10.5 g</span><span class="ing-pct">(3.5%)</span></div>
         </li>
-        <li class="ing-item" data-id="m5" data-base="75" data-pct="25" onclick="toggleIng(this)">
+        <li class="ing-item" data-base="75">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>北海道發酵奶油 (雪印)</span></div>
           <div class="ing-right"><span class="ing-weight">75 g</span><span class="ing-pct">(25%)</span></div>
         </li>
@@ -577,67 +596,66 @@
         <span>依需求準備</span>
       </div>
       <ul class="ing-list" id="list-other">
-        <li class="ing-item" data-id="o1" onclick="toggleIng(this)">
+        <li class="ing-item">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>蛋黃液（刷表面用）</span></div>
           <div class="ing-right"><span class="ing-weight">適量</span></div>
         </li>
-        <li class="ing-item" data-id="o2" onclick="toggleIng(this)">
+        <li class="ing-item">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>白芝麻（沾表面用）</span></div>
           <div class="ing-right"><span class="ing-weight">適量</span></div>
         </li>
-        <li class="ing-item" data-id="o3" onclick="toggleIng(this)">
+        <li class="ing-item">
           <div class="ing-left"><span class="checkbox-box">✓</span><span>無鹽奶油丁（進爐前放上）</span></div>
           <div class="ing-right"><span class="ing-weight">適量</span></div>
         </li>
       </ul>
     </section>
 
-    <!-- 完整 19 步驟製作流程（直接寫入靜態 HTML，確保任何瀏覽器打開都看得到完整文字） -->
+    <!-- 完整 19 步驟製作流程 -->
     <section class="card">
       <div class="card-title">
         <span>📋 完整製作流程（共 19 步驟）</span>
-        <span style="font-size:14px; color:var(--text-muted); font-weight:normal;">點擊步驟可打勾標記完成</span>
+        <span style="font-size:15px; color:var(--text-muted); font-weight:normal;">點擊步驟可打勾標記完成</span>
       </div>
 
       <div id="stepsContainer">
-        <!-- 階段一 -->
         <div class="stage-title">一、中種攪拌與冷藏發酵</div>
 
-        <div class="step-card" data-step="step_1">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">1</div>
             <div class="step-text">高糖乾酵母和水攪拌均勻。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 1 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_1')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_1"><img alt="步驟 1 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_1')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 1 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_2">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">2</div>
             <div class="step-text">法國麵粉、糖、酵母水、全蛋以<strong>低速 4 分鐘、中速 1 分鐘</strong>攪打成團。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 2 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_2')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_2"><img alt="步驟 2 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_2')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 2 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_3">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">3</div>
             <div class="step-text"><strong>28°C 發酵 30 分鐘</strong>後，放入冰箱<strong>冷藏 12～24 小時</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 3 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_3')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_3"><img alt="步驟 3 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_3')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 3 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_4">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">4</div>
             <div class="step-text">
               <div>確認中種狀態：將發酵好的麵團撥開後有拉絲，聞一下風味。</div>
@@ -645,16 +663,15 @@
             </div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 4 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_4')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_4"><img alt="步驟 4 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_4')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 4 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <!-- 階段二 -->
         <div class="stage-title">二、本種攪拌與基本發酵</div>
 
-        <div class="step-card" data-step="step_5">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">5</div>
             <div class="step-text">
               <div>法國麵粉、奶粉、鹽、無鹽奶油、高糖乾酵母、中種加入缸中，以<strong>低速 3～5 分鐘、中速 3 分鐘</strong>攪打至完全階段（薄膜狀態無鋸齒），麵團起缸溫 <strong>26°C</strong>。</div>
@@ -662,162 +679,160 @@
             </div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 5 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_5')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_5"><img alt="步驟 5 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_5')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 5 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_6">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">6</div>
             <div class="step-text">麵團以 <strong>28°C 基本發酵 30 分鐘</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 6 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_6')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_6"><img alt="步驟 6 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_6')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 6 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <!-- 階段三 -->
         <div class="stage-title">三、壓延折疊與分割整形</div>
 
-        <div class="step-card" data-step="step_7">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">7</div>
             <div class="step-text">麵團整形成橢圓，擀開成長方形，麵團上下往中線折，此為第一次折疊。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 7 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_7')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_7"><img alt="步驟 7 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_7')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 7 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_8">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">8</div>
             <div class="step-text">麵團轉 90° 擀長，重複步驟 7 的折疊動作，<strong>共折疊 3～4 次</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 8 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_8')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_8"><img alt="步驟 8 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_8')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 8 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_9">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">9</div>
             <div class="step-text">麵團用手拍成圓扁狀。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 9 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_9')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_9"><img alt="步驟 9 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_9')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 9 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_10">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">10</div>
             <div class="step-text">用刮板將麵團切成<strong>水滴狀（約 75 公克／個）</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 10 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_10')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_10"><img alt="步驟 10 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_10')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 10 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_11">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">11</div>
             <div class="step-text">稍微拍平，捲成錐狀。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 11 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_11')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_11"><img alt="步驟 11 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_11')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 11 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_12">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">12</div>
             <div class="step-text">將麵團一端搓長成錐狀，<strong>中間發酵 15 分鐘</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 12 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_12')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_12"><img alt="步驟 12 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_12')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 12 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_13">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">13</div>
             <div class="step-text">麵團擀到大約 <strong>50 公分長</strong>，上端稍微壓扁。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 13 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_13')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_13"><img alt="步驟 13 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_13')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 13 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_14">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">14</div>
             <div class="step-text">由上往下捲的時候，<strong>一邊捲一邊往外搓</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 14 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_14')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_14"><img alt="步驟 14 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_14')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 14 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_15">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">15</div>
             <div class="step-text">搓到中間段，便開始往下捲。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 15 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_15')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_15"><img alt="步驟 15 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_15')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 15 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_16">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">16</div>
             <div class="step-text">細長兩端圍在一起，完成金牛角造型。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 16 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_16')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_16"><img alt="步驟 16 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_16')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 16 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <!-- 階段四 -->
         <div class="stage-title">四、最後發酵與入爐烘烤</div>
 
-        <div class="step-card" data-step="step_17">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">17</div>
             <div class="step-text">麵團放在烤盤上，以 <strong>28°C 環境最後發酵 60 分鐘</strong>。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 17 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_17')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_17"><img alt="步驟 17 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_17')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 17 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_18">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">18</div>
             <div class="step-text">麵團表面刷蛋黃、沾白芝麻。</div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 18 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_18')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_18"><img alt="步驟 18 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_18')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 18 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
 
-        <div class="step-card" data-step="step_19">
-          <div class="step-header" onclick="toggleStepCard(this.parentElement)">
+        <div class="step-card">
+          <div class="step-header">
             <div class="step-num">19</div>
             <div class="step-text">
               <div>放上無鹽奶油丁，以<strong>層爐 上火 200°C / 下火 170°C 烘烤 12 分鐘</strong>（若用<strong>旋風爐則以 170°C 烘烤 12 分鐘</strong>）。</div>
@@ -825,30 +840,26 @@
             </div>
           </div>
           <div class="photo-slot">
-            <label class="photo-upload-label">📷 上傳步驟 19 圖片<input type="file" accept="image/*" class="photo-input" onchange="uploadStepPhoto(event, 'step_19')" /></label>
-            <div class="photo-preview-wrap" id="preview_step_19"><img alt="步驟 19 圖片" /><button type="button" class="btn-remove-photo" onclick="removeStepPhoto('step_19')">移除圖片</button></div>
+            <label class="photo-upload-label">📷 上傳步驟 19 圖片<input type="file" accept="image/*" class="photo-input" /></label>
+            <div class="photo-preview-wrap"><img alt="步驟圖片" /><button type="button" class="btn-remove-photo">移除圖片</button></div>
           </div>
         </div>
       </div>
 
       <div class="footer-tools">
-        <button type="button" class="btn-outline" onclick="window.print()">🖨️ 列印 / 另存為 PDF</button>
-        <button type="button" class="btn-outline" onclick="exportHtmlWithPhotos()">💾 匯出含已上傳圖片的離線 HTML 檔</button>
+        <button type="button" class="btn-outline" id="btnPrint">🖨️ 列印 / 另存為 PDF</button>
       </div>
     </section>
 
-    <!-- 參考圖庫 / 電子書頁面留存區 -->
+    <!-- 參考圖庫 -->
     <section class="card">
       <div class="card-title">
         <span>🖼️ 食譜圖庫（可上傳原書步驟圖或成品照）</span>
         <label class="btn-action" style="cursor:pointer;">
           ＋ 新增圖片
-          <input type="file" accept="image/*" multiple style="display:none;" onchange="handleGalleryUpload(event)" />
+          <input type="file" accept="image/*" multiple id="galleryInput" style="display:none;" />
         </label>
       </div>
-      <p style="font-size:15px; color:var(--text-muted); margin-bottom:10px;">
-        可將電子書裡的「整形手法圖」或叔叔烤好的「成品照」傳到這裡，方便對照。
-      </p>
       <div class="gallery-grid" id="galleryGrid">
         <div class="gallery-slot" id="emptyGalleryHint">
           <div style="font-size:28px; margin-bottom:6px;">📷</div>
@@ -859,240 +870,189 @@
   </div>
 
   <script>
-    var BASE_FLOUR = 300;
-    var BASE_DOUGH = 566.7;
-    var PIECE_WEIGHT = 75;
-    var currentMultiplier = 1;
+    (function() {
+      var BASE_FLOUR = 300;
+      var BASE_DOUGH = 566.7;
+      var PIECE_WEIGHT = 75;
+      var currentMultiplier = 1;
 
-    function safeGetStorage(key, fallback) {
-      try {
-        var val = localStorage.getItem(key);
-        return val ? JSON.parse(val) : fallback;
-      } catch (e) {
-        return fallback;
+      function formatWeight(val) {
+        return val.toFixed(1).replace(/\.0$/, "");
       }
-    }
 
-    function safeSetStorage(key, obj) {
-      try {
-        localStorage.setItem(key, JSON.stringify(obj));
-      } catch (e) {}
-    }
-
-    var checkedItems = safeGetStorage("croissant_checked", {});
-    var stepPhotos = safeGetStorage("croissant_step_photos", {});
-    var galleryPhotos = safeGetStorage("croissant_gallery", []);
-
-    function formatWeight(val) {
-      return val.toFixed(1).replace(/\.0$/, "");
-    }
-
-    function updateWeights() {
-      var spongeSum = 0;
-      document.querySelectorAll("#list-sponge .ing-item").forEach(function(li) {
-        var base = parseFloat(li.getAttribute("data-base"));
-        var w = base * currentMultiplier;
-        spongeSum += w;
-        li.querySelector(".ing-weight").textContent = formatWeight(w) + " g";
-      });
-
-      var mainSum = 0;
-      document.querySelectorAll("#list-main .ing-item").forEach(function(li) {
-        var base = parseFloat(li.getAttribute("data-base"));
-        var w = base * currentMultiplier;
-        mainSum += w;
-        li.querySelector(".ing-weight").textContent = formatWeight(w) + " g";
-      });
-
-      document.getElementById("subtotalSponge").textContent = "小計：" + formatWeight(spongeSum) + " g";
-      document.getElementById("subtotalMain").textContent = "小計：" + formatWeight(mainSum) + " g";
-      document.getElementById("summaryDough").textContent = formatWeight(spongeSum + mainSum) + " g";
-      document.getElementById("summaryMult").textContent = currentMultiplier.toFixed(2) + " x";
-    }
-
-    function updatePresetButtons() {
-      document.querySelectorAll(".preset-btn").forEach(function(btn) {
-        var m = parseFloat(btn.getAttribute("data-mult"));
-        if (Math.abs(m - currentMultiplier) < 0.01) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
+      function updateWeights() {
+        var spongeSum = 0;
+        var spongeItems = document.querySelectorAll("#list-sponge .ing-item");
+        for (var i = 0; i < spongeItems.length; i++) {
+          var base = parseFloat(spongeItems[i].getAttribute("data-base"));
+          var w = base * currentMultiplier;
+          spongeSum += w;
+          spongeItems[i].querySelector(".ing-weight").textContent = formatWeight(w) + " g";
         }
-      });
-    }
 
-    function changeCount(delta) {
-      var input = document.getElementById("pieceCount");
-      var val = parseInt(input.value || "7", 10) + delta;
-      if (val < 1) val = 1;
-      input.value = val;
-      recalculate("count");
-    }
+        var mainSum = 0;
+        var mainItems = document.querySelectorAll("#list-main .ing-item");
+        for (var j = 0; j < mainItems.length; j++) {
+          var baseM = parseFloat(mainItems[j].getAttribute("data-base"));
+          var wM = baseM * currentMultiplier;
+          mainSum += wM;
+          mainItems[j].querySelector(".ing-weight").textContent = formatWeight(wM) + " g";
+        }
 
-    function setMultiplier(mult) {
-      currentMultiplier = mult;
-      var pieces = Math.round((BASE_DOUGH * mult) / PIECE_WEIGHT);
-      document.getElementById("pieceCount").value = pieces;
-      document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * mult);
-      updatePresetButtons();
-      updateWeights();
-    }
+        document.getElementById("subtotalSponge").textContent = "小計：" + formatWeight(spongeSum) + " g";
+        document.getElementById("subtotalMain").textContent = "小計：" + formatWeight(mainSum) + " g";
+        document.getElementById("summaryDough").textContent = formatWeight(spongeSum + mainSum) + " g";
+        document.getElementById("summaryMult").textContent = currentMultiplier.toFixed(2) + " x";
+      }
 
-    function recalculate(source) {
-      if (source === "count") {
+      function updatePresetButtons() {
+        var btns = document.querySelectorAll(".preset-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var m = parseFloat(btns[i].getAttribute("data-mult"));
+          if (Math.abs(m - currentMultiplier) < 0.01) {
+            btns[i].classList.add("active");
+          } else {
+            btns[i].classList.remove("active");
+          }
+        }
+      }
+
+      function setMultiplier(mult) {
+        currentMultiplier = mult;
+        var pieces = Math.round((BASE_DOUGH * mult) / PIECE_WEIGHT);
+        document.getElementById("pieceCount").value = pieces;
+        document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * mult);
+        updatePresetButtons();
+        updateWeights();
+      }
+
+      function recalculateFromCount() {
         var pieces = parseFloat(document.getElementById("pieceCount").value);
         if (!pieces || pieces <= 0) return;
         currentMultiplier = (pieces * PIECE_WEIGHT) / BASE_DOUGH;
         document.getElementById("totalFlour").value = Math.round(BASE_FLOUR * currentMultiplier);
-      } else if (source === "flour") {
+        updatePresetButtons();
+        updateWeights();
+      }
+
+      function recalculateFromFlour() {
         var flour = parseFloat(document.getElementById("totalFlour").value);
         if (!flour || flour <= 0) return;
         currentMultiplier = flour / BASE_FLOUR;
         document.getElementById("pieceCount").value = Math.round((BASE_DOUGH * currentMultiplier) / PIECE_WEIGHT);
+        updatePresetButtons();
+        updateWeights();
       }
-      updatePresetButtons();
-      updateWeights();
-    }
 
-    function toggleIng(li) {
-      var id = li.getAttribute("data-id");
-      checkedItems[id] = !checkedItems[id];
-      li.classList.toggle("checked", !!checkedItems[id]);
-      safeSetStorage("croissant_checked", checkedItems);
-    }
-
-    function toggleStepCard(card) {
-      var id = card.getAttribute("data-step");
-      checkedItems[id] = !checkedItems[id];
-      card.classList.toggle("done", !!checkedItems[id]);
-      safeSetStorage("croissant_checked", checkedItems);
-    }
-
-    function resetChecks() {
-      checkedItems = {};
-      safeSetStorage("croissant_checked", {});
-      document.querySelectorAll(".ing-item").forEach(function(el) { el.classList.remove("checked"); });
-      document.querySelectorAll(".step-card").forEach(function(el) { el.classList.remove("done"); });
-    }
-
-    function compressImage(file, maxWidth, quality, callback) {
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        var img = new Image();
-        img.onload = function() {
-          var w = img.width;
-          var h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          }
-          var canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          var ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applySavedPhotos() {
-      Object.keys(stepPhotos).forEach(function(stepId) {
-        var wrap = document.getElementById("preview_" + stepId);
-        if (wrap && stepPhotos[stepId]) {
-          wrap.querySelector("img").src = stepPhotos[stepId];
-          wrap.style.display = "block";
-        }
+      document.getElementById("btnMinus").addEventListener("click", function() {
+        var input = document.getElementById("pieceCount");
+        var val = parseInt(input.value || "7", 10) - 1;
+        if (val < 1) val = 1;
+        input.value = val;
+        recalculateFromCount();
       });
-    }
 
-    function uploadStepPhoto(event, stepId) {
-      var file = event.target.files[0];
-      if (!file) return;
-      compressImage(file, 900, 0.82, function(dataUrl) {
-        stepPhotos[stepId] = dataUrl;
-        safeSetStorage("croissant_step_photos", stepPhotos);
-        var wrap = document.getElementById("preview_" + stepId);
-        if (wrap) {
-          wrap.querySelector("img").src = dataUrl;
-          wrap.style.display = "block";
-        }
+      document.getElementById("btnPlus").addEventListener("click", function() {
+        var input = document.getElementById("pieceCount");
+        var val = parseInt(input.value || "7", 10) + 1;
+        input.value = val;
+        recalculateFromCount();
       });
-    }
 
-    function removeStepPhoto(stepId) {
-      delete stepPhotos[stepId];
-      safeSetStorage("croissant_step_photos", stepPhotos);
-      var wrap = document.getElementById("preview_" + stepId);
-      if (wrap) {
-        wrap.querySelector("img").src = "";
-        wrap.style.display = "none";
-      }
-    }
+      document.getElementById("pieceCount").addEventListener("input", recalculateFromCount);
+      document.getElementById("pieceCount").addEventListener("change", recalculateFromCount);
+      document.getElementById("totalFlour").addEventListener("input", recalculateFromFlour);
+      document.getElementById("totalFlour").addEventListener("change", recalculateFromFlour);
 
-    function renderGallery() {
-      var grid = document.getElementById("galleryGrid");
-      if (!galleryPhotos.length) {
-        grid.innerHTML = '<div class="gallery-slot"><div style="font-size:28px; margin-bottom:6px;">📷</div><div style="font-size:15px; color:var(--text-muted);">點擊右上角「＋ 新增圖片」<br>放入原書圖解或烘焙紀錄</div></div>';
-        return;
-      }
-      grid.innerHTML = "";
-      galleryPhotos.forEach(function(item, idx) {
-        var slot = document.createElement("div");
-        slot.className = "gallery-slot";
-        slot.style.borderStyle = "solid";
-        slot.innerHTML = '<img src="' + item.src + '" alt="參考圖片" /><div style="font-size:13px; color:var(--text-muted); margin-bottom:6px; word-break:break-all;">' + (item.name || "參考圖片") + '</div><button type="button" class="btn-remove-photo" onclick="removeGalleryPhoto(' + idx + ')">刪除</button>';
-        grid.appendChild(slot);
-      });
-    }
-
-    function handleGalleryUpload(event) {
-      var files = Array.prototype.slice.call(event.target.files);
-      files.forEach(function(file) {
-        compressImage(file, 1000, 0.82, function(dataUrl) {
-          galleryPhotos.push({ name: file.name, src: dataUrl });
-          safeSetStorage("croissant_gallery", galleryPhotos);
-          renderGallery();
+      var presetBtns = document.querySelectorAll(".preset-btn");
+      for (var p = 0; p < presetBtns.length; p++) {
+        presetBtns[p].addEventListener("click", function() {
+          var m = parseFloat(this.getAttribute("data-mult"));
+          setMultiplier(m);
         });
-      });
-    }
+      }
 
-    function removeGalleryPhoto(idx) {
-      galleryPhotos.splice(idx, 1);
-      safeSetStorage("croissant_gallery", galleryPhotos);
-      renderGallery();
-    }
+      // 材料打勾
+      var ingItems = document.querySelectorAll(".ing-item");
+      for (var k = 0; k < ingItems.length; k++) {
+        ingItems[k].addEventListener("click", function() {
+          this.classList.toggle("checked");
+        });
+      }
 
-    function exportHtmlWithPhotos() {
-      var clone = document.documentElement.cloneNode(true);
-      var scripts = clone.querySelectorAll("script");
-      var lastScript = scripts[scripts.length - 1];
-      var injected = "safeSetStorage('croissant_step_photos', " + JSON.stringify(stepPhotos) + "); safeSetStorage('croissant_gallery', " + JSON.stringify(galleryPhotos) + ");";
-      lastScript.textContent = lastScript.textContent + "
-" + injected + "
-applySavedPhotos(); renderGallery();";
-      var blob = new Blob(["<!DOCTYPE html>
-" + clone.outerHTML], { type: "text/html;charset=utf-8" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "金牛角_互動食譜計算機_含圖版.html";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+      // 步驟打勾
+      var stepHeaders = document.querySelectorAll(".step-header");
+      for (var s = 0; s < stepHeaders.length; s++) {
+        stepHeaders[s].addEventListener("click", function() {
+          this.parentElement.classList.toggle("done");
+        });
+      }
 
-    // 恢復已打勾狀態與已儲存圖片
-    (function init() {
-      document.querySelectorAll(".ing-item").forEach(function(li) {
-        if (checkedItems[li.getAttribute("data-id")]) li.classList.add("checked");
+      // 清除打勾
+      document.getElementById("btnReset").addEventListener("click", function() {
+        var allIng = document.querySelectorAll(".ing-item");
+        for (var i = 0; i < allIng.length; i++) allIng[i].classList.remove("checked");
+        var allStep = document.querySelectorAll(".step-card");
+        for (var j = 0; j < allStep.length; j++) allStep[j].classList.remove("done");
       });
-      document.querySelectorAll(".step-card").forEach(function(card) {
-        if (checkedItems[card.getAttribute("data-step")]) card.classList.add("done");
+
+      // 單一步驟圖片上傳（純記憶體即時預覽，不依賴 localStorage）
+      var photoSlots = document.querySelectorAll(".photo-slot");
+      for (var ph = 0; ph < photoSlots.length; ph++) {
+        (function(slot) {
+          var input = slot.querySelector(".photo-input");
+          var wrap = slot.querySelector(".photo-preview-wrap");
+          var img = wrap.querySelector("img");
+          var removeBtn = wrap.querySelector(".btn-remove-photo");
+
+          input.addEventListener("change", function(e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+              img.src = ev.target.result;
+              wrap.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+          });
+
+          removeBtn.addEventListener("click", function() {
+            img.src = "";
+            input.value = "";
+            wrap.style.display = "none";
+          });
+        })(photoSlots[ph]);
+      }
+
+      // 圖庫多圖上傳
+      document.getElementById("galleryInput").addEventListener("change", function(e) {
+        var files = e.target.files;
+        if (!files || !files.length) return;
+        var grid = document.getElementById("galleryGrid");
+        var hint = document.getElementById("emptyGalleryHint");
+        if (hint) hint.remove();
+
+        for (var i = 0; i < files.length; i++) {
+          (function(file) {
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+              var slot = document.createElement("div");
+              slot.className = "gallery-slot";
+              slot.style.borderStyle = "solid";
+              slot.innerHTML = '<img src="' + ev.target.result + '" alt="參考圖片" /><div style="font-size:13px; color:var(--text-muted); margin-bottom:6px; word-break:break-all;">' + file.name + '</div><button type="button" class="btn-remove-photo">刪除</button>';
+              slot.querySelector("button").addEventListener("click", function() {
+                slot.remove();
+              });
+              grid.appendChild(slot);
+            };
+            reader.readAsDataURL(file);
+          })(files[i]);
+        }
       });
-      applySavedPhotos();
-      renderGallery();
+
+      document.getElementById("btnPrint").addEventListener("click", function() {
+        window.print();
+      });
     })();
   </script>
 </body>
